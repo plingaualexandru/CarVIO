@@ -1,0 +1,232 @@
+/* ==========================================================
+   CarVIO – small layer on top of Bootstrap
+   Palette (kept in one range: navy, steel blue, light grey)
+   ========================================================== */
+:root {
+  --cv-navy: #12233a;
+  --cv-navy-soft: #1b3350;
+  --cv-accent: #2f6690;
+  --cv-accent-dark: #25557a;
+  --cv-ink: #1d2a3a;
+  --cv-muted: #5f6c7b;
+  --cv-line: #dde3ea;
+  --cv-mist: #eef2f6;
+
+  /* Re-point Bootstrap's own variables to the palette */
+  --bs-primary: var(--cv-accent);
+  --bs-primary-rgb: 47, 102, 144;
+  --bs-body-color: var(--cv-ink);
+  --bs-secondary-color: var(--cv-muted);
+  --bs-border-color: var(--cv-line);
+  --bs-link-color: var(--cv-accent);
+  --bs-link-hover-color: var(--cv-accent-dark);
+}
+
+html {
+  scroll-padding-top: 76px; /* keeps anchors clear of the sticky nav */
+}
+
+body {
+  background: #fff;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.01em;
+}
+
+/* Buttons */
+.btn-primary {
+  --bs-btn-bg: var(--cv-accent);
+  --bs-btn-border-color: var(--cv-accent);
+  --bs-btn-hover-bg: var(--cv-accent-dark);
+  --bs-btn-hover-border-color: var(--cv-accent-dark);
+  --bs-btn-active-bg: var(--cv-accent-dark);
+  --bs-btn-active-border-color: var(--cv-accent-dark);
+  --bs-btn-disabled-bg: var(--cv-accent);
+  --bs-btn-disabled-border-color: var(--cv-accent);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--cv-accent);
+  --bs-btn-border-color: var(--cv-accent);
+  --bs-btn-hover-bg: var(--cv-accent);
+  --bs-btn-hover-border-color: var(--cv-accent);
+  --bs-btn-active-bg: var(--cv-accent-dark);
+  --bs-btn-active-border-color: var(--cv-accent-dark);
+}
+
+.form-select:focus,
+.form-control:focus {
+  border-color: var(--cv-accent);
+  box-shadow: 0 0 0 0.2rem rgba(47, 102, 144, 0.18);
+}
+
+/* ---------- Nav ---------- */
+.cv-nav {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--cv-line);
+  backdrop-filter: blur(6px);
+}
+
+.cv-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cv-navy);
+}
+
+.cv-nav .nav-link {
+  color: var(--cv-ink);
+  font-weight: 500;
+}
+
+.cv-nav .nav-link:hover {
+  color: var(--cv-accent);
+}
+
+.cv-nav .nav-link.active {
+  color: var(--cv-accent);
+  box-shadow: inset 0 -2px 0 var(--cv-accent);
+}
+
+@media (max-width: 991.98px) {
+  .cv-nav .nav-link.active {
+    box-shadow: none;
+  }
+}
+
+/* ---------- Hero ---------- */
+.cv-hero {
+  background: linear-gradient(160deg, var(--cv-navy) 0%, var(--cv-navy-soft) 100%);
+  color: #fff;
+  padding: 5rem 0;
+}
+
+.cv-hero-text {
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 34rem;
+}
+
+.cv-finder {
+  background: #fff;
+  color: var(--cv-ink);
+  border-radius: 0.75rem;
+  padding: 1.75rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.cv-finder .form-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--cv-muted);
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- Sections ---------- */
+.cv-section {
+  padding: 4.5rem 0;
+}
+
+.cv-section-alt {
+  background: var(--cv-mist);
+}
+
+/* ---------- Car cards ---------- */
+.cv-card {
+  border: 1px solid var(--cv-line);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: #fff;
+  transition: box-shadow 0.2s ease;
+}
+
+.cv-card:hover {
+  box-shadow: 0 8px 22px rgba(18, 35, 58, 0.1);
+}
+
+.cv-thumb {
+  background: #e4eaf0;
+  padding: 1.5rem 1.75rem;
+}
+
+.cv-thumb svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cv-price {
+  font-weight: 700;
+  color: var(--cv-navy);
+  white-space: nowrap;
+}
+
+.cv-price-lg {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--cv-navy);
+}
+
+.cv-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.cv-meta dt {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--cv-muted);
+}
+
+.cv-meta dd {
+  margin: 0;
+  font-size: 0.925rem;
+  font-weight: 500;
+}
+
+/* ---------- Why CarVIO ---------- */
+.cv-point {
+  border-top: 3px solid var(--cv-accent);
+  padding-top: 1rem;
+}
+
+/* ---------- Modal specs ---------- */
+.cv-specs dt {
+  font-weight: 400;
+  color: var(--cv-muted);
+}
+
+.cv-specs dt,
+.cv-specs dd {
+  padding: 0.55rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--cv-line);
+}
+
+/* ---------- Footer ---------- */
+.cv-footer {
+  background: var(--cv-navy);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+}
+
+.cv-footer a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+}
+
+.cv-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.cv-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .cv-card { transition: none; }
+}
